@@ -28,6 +28,13 @@
 #   Checked in CI (tests/test_skos_quality.py). The HiRISE "NEAR-INFRARED" channel
 #   (0.75-1.05 µm) is Optical, with its upper wing in Infrared.
 #
+# MESSENGER MDIS (2026-12-07, user decision): notation = the nominal
+# FILTER_NAME of the MDIS EDR SIS (DOCUMENT/MDISEDRSIS.TXT, MDISBPWa table:
+# "700 BP 5" ... "1020 BP 40"); the NAC, "N/A" in the SIS, takes its label
+# value "748 BP 53". Hidden labels: the filter letter of the file names
+# (A..M) and the label spellings actually seen ("700 BW 600", "750 BW 5").
+# Centres and widths from CATALOG/MDIS_WAC_INST.CAT ("Filters Bandpasses").
+
 # Not bands, so no concept: "DTM" and "ORTHOIMAGE" (HiRISE DTM collection
 # summary: these are products, see Product Type) and "COLOR" (HiRISE RDR:
 # a colour composite of IRB or RGB channels). The composite product
@@ -47,9 +54,13 @@ pdssp:fullWidthHalfMax a rdf:Property ;
 pdssp:BandScheme a skos:ConceptScheme ;
     dct:title "PDSSP Spectral Band"@en ;
     skos:prefLabel "PDSSP Spectral Band"@en ;
-    dct:source <http://www.ivoa.net/rdf/messenger/2020-08-26> , <https://doi.org/10.1555/mars.2013.0001> , <https://odestac.staging.stacplanet.pdssp.eu/collections> ;
+    dct:source <http://www.ivoa.net/rdf/messenger/2020-08-26> , <https://doi.org/10.1555/mars.2013.0001> , <https://odestac.staging.stacplanet.pdssp.eu/collections> , <https://pds-imaging.jpl.nasa.gov/data/messenger/MSGRMDS_1001/CATALOG/MDIS_WAC_INST.CAT> , <https://pds-imaging.jpl.nasa.gov/data/messenger/MSGRMDS_1001/DOCUMENT/MDISEDRSIS.TXT> ;
     skos:definition "Spectral channels of the instruments. The notation is the value written in STAC bands[].name; the concept identifies the channel of one instrument."@en ;
-    skos:hasTopConcept pdssp:Band-HiRISE-BG , pdssp:Band-HiRISE-RED , pdssp:Band-HiRISE-NIR , pdssp:Band-CTX-BroadBand .
+    skos:hasTopConcept pdssp:Band-HiRISE-BG , pdssp:Band-HiRISE-RED , pdssp:Band-HiRISE-NIR , pdssp:Band-CTX-BroadBand ,
+        pdssp:Band-MDIS-WAC-1 , pdssp:Band-MDIS-WAC-2 , pdssp:Band-MDIS-WAC-3 , pdssp:Band-MDIS-WAC-4 ,
+        pdssp:Band-MDIS-WAC-5 , pdssp:Band-MDIS-WAC-6 , pdssp:Band-MDIS-WAC-7 , pdssp:Band-MDIS-WAC-8 ,
+        pdssp:Band-MDIS-WAC-9 , pdssp:Band-MDIS-WAC-10 , pdssp:Band-MDIS-WAC-11 , pdssp:Band-MDIS-WAC-12 ,
+        pdssp:Band-MDIS-NAC .
 
 pdssp:Band-HiRISE-BG a skos:Concept ; skos:inScheme pdssp:BandScheme ; skos:topConceptOf pdssp:BandScheme ;
     skos:prefLabel "HiRISE BLUE-GREEN"@en ; skos:notation "BLUE-GREEN" ;
@@ -91,4 +102,108 @@ pdssp:Band-CTX-BroadBand a skos:Concept ; skos:inScheme pdssp:BandScheme ; skos:
     skos:definition "CTX single panchromatic channel, effective band centre 611 ± 189 nm."@en ;
     pdssp:centerWavelength 0.611 ; pdssp:fullWidthHalfMax 0.189 ;
     sosa:isSubSystemOf pdssp:Instrument-CTX ;
+    pdssp:wavelengthType pdssp:WavelengthType-Optical .
+
+pdssp:Band-MDIS-WAC-1 a skos:Concept ; skos:inScheme pdssp:BandScheme ; skos:topConceptOf pdssp:BandScheme ;
+    skos:prefLabel "MDIS-WAC 700 BP 5"@en ; skos:notation "700 BP 5" ;
+    skos:hiddenLabel "A" ;
+    skos:definition "MDIS wide-angle camera filter 1 (letter A in file names), centre 698.8 nm, bandpass width 5.3 nm."@en ;
+    pdssp:centerWavelength 0.6988 ; pdssp:fullWidthHalfMax 0.0053 ;
+    sosa:isSubSystemOf pdssp:Instrument-MDIS-WAC ;
+    pdssp:wavelengthType pdssp:WavelengthType-Optical .
+
+pdssp:Band-MDIS-WAC-2 a skos:Concept ; skos:inScheme pdssp:BandScheme ; skos:topConceptOf pdssp:BandScheme ;
+    skos:prefLabel "MDIS-WAC 700 BP 600"@en ; skos:notation "700 BP 600" ;
+    skos:hiddenLabel "B" , "700 BW 600" ;
+    skos:definition "MDIS wide-angle camera filter 2 (letter B in file names), the broadband clear filter: centre 700 nm, bandpass width 600 nm."@en ;
+    pdssp:centerWavelength 0.7 ; pdssp:fullWidthHalfMax 0.6 ;
+    sosa:isSubSystemOf pdssp:Instrument-MDIS-WAC ;
+    pdssp:wavelengthType pdssp:WavelengthType-Optical .
+
+pdssp:Band-MDIS-WAC-3 a skos:Concept ; skos:inScheme pdssp:BandScheme ; skos:topConceptOf pdssp:BandScheme ;
+    skos:prefLabel "MDIS-WAC 480 BP 10"@en ; skos:notation "480 BP 10" ;
+    skos:hiddenLabel "C" ;
+    skos:definition "MDIS wide-angle camera filter 3 (letter C in file names), centre 479.9 nm, bandpass width 10.1 nm."@en ;
+    pdssp:centerWavelength 0.4799 ; pdssp:fullWidthHalfMax 0.0101 ;
+    sosa:isSubSystemOf pdssp:Instrument-MDIS-WAC ;
+    pdssp:wavelengthType pdssp:WavelengthType-Optical .
+
+pdssp:Band-MDIS-WAC-4 a skos:Concept ; skos:inScheme pdssp:BandScheme ; skos:topConceptOf pdssp:BandScheme ;
+    skos:prefLabel "MDIS-WAC 560 BP 5"@en ; skos:notation "560 BP 5" ;
+    skos:hiddenLabel "D" ;
+    skos:definition "MDIS wide-angle camera filter 4 (letter D in file names), centre 558.9 nm, bandpass width 5.8 nm."@en ;
+    pdssp:centerWavelength 0.5589 ; pdssp:fullWidthHalfMax 0.0058 ;
+    sosa:isSubSystemOf pdssp:Instrument-MDIS-WAC ;
+    pdssp:wavelengthType pdssp:WavelengthType-Optical .
+
+pdssp:Band-MDIS-WAC-5 a skos:Concept ; skos:inScheme pdssp:BandScheme ; skos:topConceptOf pdssp:BandScheme ;
+    skos:prefLabel "MDIS-WAC 630 BP 5"@en ; skos:notation "630 BP 5" ;
+    skos:hiddenLabel "E" ;
+    skos:definition "MDIS wide-angle camera filter 5 (letter E in file names), centre 628.8 nm, bandpass width 5.5 nm."@en ;
+    pdssp:centerWavelength 0.6288 ; pdssp:fullWidthHalfMax 0.0055 ;
+    sosa:isSubSystemOf pdssp:Instrument-MDIS-WAC ;
+    pdssp:wavelengthType pdssp:WavelengthType-Optical .
+
+pdssp:Band-MDIS-WAC-6 a skos:Concept ; skos:inScheme pdssp:BandScheme ; skos:topConceptOf pdssp:BandScheme ;
+    skos:prefLabel "MDIS-WAC 430 BP 40"@en ; skos:notation "430 BP 40" ;
+    skos:hiddenLabel "F" ;
+    skos:definition "MDIS wide-angle camera filter 6 (letter F in file names), centre 433.2 nm, bandpass width 18.1 nm."@en ;
+    pdssp:centerWavelength 0.4332 ; pdssp:fullWidthHalfMax 0.0181 ;
+    sosa:isSubSystemOf pdssp:Instrument-MDIS-WAC ;
+    pdssp:wavelengthType pdssp:WavelengthType-Optical .
+
+pdssp:Band-MDIS-WAC-7 a skos:Concept ; skos:inScheme pdssp:BandScheme ; skos:topConceptOf pdssp:BandScheme ;
+    skos:prefLabel "MDIS-WAC 750 BP 5"@en ; skos:notation "750 BP 5" ;
+    skos:hiddenLabel "G" , "750 BW 5" ;
+    skos:definition "MDIS wide-angle camera filter 7 (letter G in file names), centre 748.7 nm, bandpass width 5.1 nm."@en ;
+    pdssp:centerWavelength 0.7487 ; pdssp:fullWidthHalfMax 0.0051 ;
+    sosa:isSubSystemOf pdssp:Instrument-MDIS-WAC ;
+    pdssp:wavelengthType pdssp:WavelengthType-Optical .
+
+pdssp:Band-MDIS-WAC-8 a skos:Concept ; skos:inScheme pdssp:BandScheme ; skos:topConceptOf pdssp:BandScheme ;
+    skos:prefLabel "MDIS-WAC 950 BP 7"@en ; skos:notation "950 BP 7" ;
+    skos:hiddenLabel "H" ;
+    skos:definition "MDIS wide-angle camera filter 8 (letter H in file names), centre 947 nm, bandpass width 6.2 nm."@en ;
+    pdssp:centerWavelength 0.947 ; pdssp:fullWidthHalfMax 0.0062 ;
+    sosa:isSubSystemOf pdssp:Instrument-MDIS-WAC ;
+    pdssp:wavelengthType pdssp:WavelengthType-Optical .
+
+pdssp:Band-MDIS-WAC-9 a skos:Concept ; skos:inScheme pdssp:BandScheme ; skos:topConceptOf pdssp:BandScheme ;
+    skos:prefLabel "MDIS-WAC 1000 BP 15"@en ; skos:notation "1000 BP 15" ;
+    skos:hiddenLabel "I" ;
+    skos:definition "MDIS wide-angle camera filter 9 (letter I in file names), centre 996.2 nm, bandpass width 14.3 nm."@en ;
+    pdssp:centerWavelength 0.9962 ; pdssp:fullWidthHalfMax 0.0143 ;
+    sosa:isSubSystemOf pdssp:Instrument-MDIS-WAC ;
+    pdssp:wavelengthType pdssp:WavelengthType-Optical , pdssp:WavelengthType-Infrared .
+
+pdssp:Band-MDIS-WAC-10 a skos:Concept ; skos:inScheme pdssp:BandScheme ; skos:topConceptOf pdssp:BandScheme ;
+    skos:prefLabel "MDIS-WAC 900 BP 5"@en ; skos:notation "900 BP 5" ;
+    skos:hiddenLabel "J" ;
+    skos:definition "MDIS wide-angle camera filter 10 (letter J in file names), centre 898.8 nm, bandpass width 5.1 nm."@en ;
+    pdssp:centerWavelength 0.8988 ; pdssp:fullWidthHalfMax 0.0051 ;
+    sosa:isSubSystemOf pdssp:Instrument-MDIS-WAC ;
+    pdssp:wavelengthType pdssp:WavelengthType-Optical .
+
+pdssp:Band-MDIS-WAC-11 a skos:Concept ; skos:inScheme pdssp:BandScheme ; skos:topConceptOf pdssp:BandScheme ;
+    skos:prefLabel "MDIS-WAC 1020 BP 40"@en ; skos:notation "1020 BP 40" ;
+    skos:hiddenLabel "K" ;
+    skos:definition "MDIS wide-angle camera filter 11 (letter K in file names), centre 1012.6 nm, bandpass width 33.3 nm."@en ;
+    pdssp:centerWavelength 1.0126 ; pdssp:fullWidthHalfMax 0.0333 ;
+    sosa:isSubSystemOf pdssp:Instrument-MDIS-WAC ;
+    pdssp:wavelengthType pdssp:WavelengthType-Infrared , pdssp:WavelengthType-Optical .
+
+pdssp:Band-MDIS-WAC-12 a skos:Concept ; skos:inScheme pdssp:BandScheme ; skos:topConceptOf pdssp:BandScheme ;
+    skos:prefLabel "MDIS-WAC 830 BP 5"@en ; skos:notation "830 BP 5" ;
+    skos:hiddenLabel "L" ;
+    skos:definition "MDIS wide-angle camera filter 12 (letter L in file names), centre 828.4 nm, bandpass width 5.2 nm."@en ;
+    pdssp:centerWavelength 0.8284 ; pdssp:fullWidthHalfMax 0.0052 ;
+    sosa:isSubSystemOf pdssp:Instrument-MDIS-WAC ;
+    pdssp:wavelengthType pdssp:WavelengthType-Optical .
+
+pdssp:Band-MDIS-NAC a skos:Concept ; skos:inScheme pdssp:BandScheme ; skos:topConceptOf pdssp:BandScheme ;
+    skos:prefLabel "MDIS-NAC 748 BP 53"@en ; skos:notation "748 BP 53" ;
+    skos:hiddenLabel "M" ;
+    skos:definition "MDIS narrow-angle camera single filter (letter M in file names), centre 747.7 nm, bandpass width 52.6 nm."@en ;
+    pdssp:centerWavelength 0.7477 ; pdssp:fullWidthHalfMax 0.0526 ;
+    sosa:isSubSystemOf pdssp:Instrument-MDIS-NAC ;
     pdssp:wavelengthType pdssp:WavelengthType-Optical .

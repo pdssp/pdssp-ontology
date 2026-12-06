@@ -13,7 +13,10 @@
 # not its spacecraft (Rosetta = orbiter + Philae lander), so it is a scheme
 # of its own even when, as for MRO, both share a name.
 #
-# - prefLabel: the PDS4 investigation context product title.
+# - prefLabel: the PDS4 investigation context product title, except when
+#   that title only expands the mission acronym: then the acronym the PDS4
+#   product gives as alternate_title (= PDS3 MISSION_NAME), the expanded
+#   title being an altLabel ("MESSENGER", user decision 2026-12-07).
 # - skos:exactMatch: the PDS4 context product (LID, resolvable through the
 #   PDS registry API https://pds.mcp.nasa.gov/api/search/1/products/{lid}).
 # - skos:closeMatch: Wikidata, whose item describes the spacecraft rather
@@ -22,9 +25,9 @@
 pdssp:MissionScheme a skos:ConceptScheme ;
     dct:title "PDSSP Mission"@en ;
     skos:prefLabel "PDSSP Mission"@en ;
-    dct:source <https://pds.mcp.nasa.gov/api/search/1/products> , <https://www.wikidata.org/> , <https://odestac.staging.stacplanet.pdssp.eu/collections> ;
+    dct:source <https://pds.mcp.nasa.gov/api/search/1/products> , <https://www.wikidata.org/> , <https://odestac.staging.stacplanet.pdssp.eu/collections> , <https://pds-imaging.jpl.nasa.gov/data/messenger/MSGRMDS_1001/> ;
     skos:definition "The mission (PDS investigation) an observation was made for."@en ;
-    skos:hasTopConcept pdssp:Mission-MRO .
+    skos:hasTopConcept pdssp:Mission-MRO , pdssp:Mission-MESSENGER .
 
 pdssp:Mission-MRO a skos:Concept ; skos:inScheme pdssp:MissionScheme ; skos:topConceptOf pdssp:MissionScheme ;
     skos:prefLabel "Mars Reconnaissance Orbiter"@en ;
@@ -33,3 +36,11 @@ pdssp:Mission-MRO a skos:Concept ; skos:inScheme pdssp:MissionScheme ; skos:topC
     sosa:deployedOnPlatform pdssp:Platform-MRO ;
     skos:exactMatch <urn:nasa:pds:context:investigation:mission.mars_reconnaissance_orbiter> ;
     skos:closeMatch wd:Q183160 .
+
+pdssp:Mission-MESSENGER a skos:Concept ; skos:inScheme pdssp:MissionScheme ; skos:topConceptOf pdssp:MissionScheme ;
+    skos:prefLabel "MESSENGER"@en ;
+    skos:altLabel "MErcury Surface, Space ENvironment, GEochemistry, and Ranging"@en , "MESS"@en , "MESSENGER (MESS)"@en ;
+    skos:definition "NASA Discovery-program mission to Mercury (3 August 2004 to 30 April 2015): flybys of the Earth, Venus and Mercury, then orbital study of Mercury from March 2011."@en ;
+    sosa:deployedOnPlatform pdssp:Platform-MESSENGER ;
+    skos:exactMatch <urn:nasa:pds:context:investigation:mission.messenger> ;
+    skos:closeMatch wd:Q182539 .

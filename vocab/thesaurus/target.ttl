@@ -13,7 +13,9 @@
 # target_name in EPN-TAP): the OMS ultimate feature of interest. Seeded
 # from the values actually found in the ODE STAC collections
 # (https://odestac.staging.stacplanet.pdssp.eu/collections, MRO HiRISE
-# EDR/RDR/DTM/anaglyph and CTX EDR, 2026-10-18).
+# EDR/RDR/DTM/anaglyph and CTX EDR, 2026-10-18), then extended with the
+# TARGET_NAME values of the MESSENGER MDIS EDR archive
+# (MESS-E/V/H-MDIS-2-EDR-RAWDATA-V1.0, MDIS_EDR_DS.CAT, 2026-12-07).
 #
 # - prefLabel is the value written in ssys:targets and target_name (IAU
 #   name; for comets the IAU designation followed by the name).
@@ -60,14 +62,20 @@ pdssp:TargetScheme a skos:ConceptScheme ;
     dct:title "PDSSP Target"@en ;
     skos:prefLabel "PDSSP Target"@en ;
     dct:source <https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/req/naif_ids.html> ,
-        <https://ssd.jpl.nasa.gov/api/horizons_lookup.api> , <https://www.wikidata.org/> , <https://pds.mcp.nasa.gov/api/search/1/products> , <https://github.com/astrothesaurus/UAT/releases/tag/v6.0.0> , <https://odestac.staging.stacplanet.pdssp.eu/collections> ;
+        <https://ssd.jpl.nasa.gov/api/horizons_lookup.api> , <https://ssd-api.jpl.nasa.gov/sbdb.api> , <https://www.wikidata.org/> , <https://pds.mcp.nasa.gov/api/search/1/products> , <https://github.com/astrothesaurus/UAT/releases/tag/v6.0.0> , <https://odestac.staging.stacplanet.pdssp.eu/collections> , <https://pds-imaging.jpl.nasa.gov/data/messenger/MSGRMDS_1001/> , <https://www.pas.rochester.edu/~emamajek/WGSN/IAU-CSN.txt> ;
     skos:definition "The body or object an observation is about (the ultimate feature of interest). The prefLabel is the value written in ssys:targets and in EPN-TAP target_name."@en ;
     skos:hasTopConcept
         pdssp:Target-Mars , pdssp:Target-Phobos , pdssp:Target-Deimos ,
         pdssp:Target-Earth , pdssp:Target-Moon , pdssp:Target-Jupiter ,
+        pdssp:Target-Mercury , pdssp:Target-Venus , pdssp:Target-Saturn ,
+        pdssp:Target-Uranus , pdssp:Target-Neptune ,
         pdssp:Target-MarsGlobalSurveyor ,
-        pdssp:Target-Comet ,
-        pdssp:Target-C2012S1 , pdssp:Target-C2013A1 , pdssp:Target-3IAtlas .
+        pdssp:Target-Comet , pdssp:Target-Star ,
+        pdssp:Target-C2012S1 , pdssp:Target-C2013A1 , pdssp:Target-3IAtlas ,
+        pdssp:Target-2PEncke ,
+        pdssp:Target-Sirius , pdssp:Target-Mirzam , pdssp:Target-Arcturus ,
+        pdssp:Target-EtaCarinae , pdssp:Target-Rigel , pdssp:Target-Fomalhaut ,
+        pdssp:Target-EpsilonCentauri , pdssp:Target-Alioth , pdssp:Target-Vega .
 
 # ---- planets and satellites ------------------------------------------------
 
@@ -120,6 +128,41 @@ pdssp:Target-Jupiter a skos:Concept ; skos:inScheme pdssp:TargetScheme ; skos:to
     pdssp:targetClass pdssp:TargetClass-Planet ;
     skos:exactMatch wd:Q319 , <urn:nasa:pds:context:target:planet.jupiter> , uat:873 .
 
+pdssp:Target-Mercury a skos:Concept ; skos:inScheme pdssp:TargetScheme ; skos:topConceptOf pdssp:TargetScheme ;
+    skos:prefLabel "Mercury"@en ;
+    skos:definition "First planet from the Sun."@en ;
+    pdssp:naifId 199 ;
+    pdssp:targetClass pdssp:TargetClass-Planet ;
+    skos:exactMatch wd:Q308 , <urn:nasa:pds:context:target:planet.mercury> , uat:1024 .
+
+pdssp:Target-Venus a skos:Concept ; skos:inScheme pdssp:TargetScheme ; skos:topConceptOf pdssp:TargetScheme ;
+    skos:prefLabel "Venus"@en ;
+    skos:definition "Second planet from the Sun."@en ;
+    pdssp:naifId 299 ;
+    pdssp:targetClass pdssp:TargetClass-Planet ;
+    skos:exactMatch wd:Q313 , <urn:nasa:pds:context:target:planet.venus> , uat:1763 .
+
+pdssp:Target-Saturn a skos:Concept ; skos:inScheme pdssp:TargetScheme ; skos:topConceptOf pdssp:TargetScheme ;
+    skos:prefLabel "Saturn"@en ;
+    skos:definition "Sixth planet from the Sun."@en ;
+    pdssp:naifId 699 ;
+    pdssp:targetClass pdssp:TargetClass-Planet ;
+    skos:exactMatch wd:Q193 , <urn:nasa:pds:context:target:planet.saturn> , uat:1426 .
+
+pdssp:Target-Uranus a skos:Concept ; skos:inScheme pdssp:TargetScheme ; skos:topConceptOf pdssp:TargetScheme ;
+    skos:prefLabel "Uranus"@en ;
+    skos:definition "Seventh planet from the Sun."@en ;
+    pdssp:naifId 799 ;
+    pdssp:targetClass pdssp:TargetClass-Planet ;
+    skos:exactMatch wd:Q324 , <urn:nasa:pds:context:target:planet.uranus> , uat:1751 .
+
+pdssp:Target-Neptune a skos:Concept ; skos:inScheme pdssp:TargetScheme ; skos:topConceptOf pdssp:TargetScheme ;
+    skos:prefLabel "Neptune"@en ;
+    skos:definition "Eighth planet from the Sun."@en ;
+    pdssp:naifId 899 ;
+    pdssp:targetClass pdssp:TargetClass-Planet ;
+    skos:exactMatch wd:Q332 , <urn:nasa:pds:context:target:planet.neptune> , uat:1096 .
+
 # ---- spacecraft observed as a target ---------------------------------------
 
 pdssp:Target-MarsGlobalSurveyor a skos:Concept ; skos:inScheme pdssp:TargetScheme ; skos:topConceptOf pdssp:TargetScheme ;
@@ -146,6 +189,8 @@ pdssp:Target-Comet a skos:Concept ; skos:inScheme pdssp:TargetScheme ; skos:topC
 pdssp:Target-C2012S1 a skos:Concept ; skos:inScheme pdssp:TargetScheme ; skos:topConceptOf pdssp:TargetScheme ;
     skos:prefLabel "C/2012 S1 (ISON)"@en ;
     skos:altLabel "C/2012 S1"@en , "ISON"@en , "Comet ISON"@en ;
+    # MESSENGER MDIS EDR TARGET_NAME spelling (name before designation).
+    skos:hiddenLabel "C/ISON (2012 S1)" ;
     skos:definition "Sungrazing comet, imaged from Mars orbit in 2013."@en ;
     pdssp:naifId 1003203 ;
     pdssp:targetClass pdssp:TargetClass-Comet ;
@@ -172,3 +217,94 @@ pdssp:Target-3IAtlas a skos:Concept ; skos:inScheme pdssp:TargetScheme ; skos:to
     pdssp:targetClass pdssp:TargetClass-Comet ;
     skos:exactMatch wd:Q135193382 , <urn:nasa:pds:context:target:comet.3i_atlas> ;
     skos:broadMatch uat:52 .
+
+pdssp:Target-2PEncke a skos:Concept ; skos:inScheme pdssp:TargetScheme ; skos:topConceptOf pdssp:TargetScheme ;
+    # prefLabel: the JPL Small-Body Database full name (= PDS4 context title).
+    skos:prefLabel "2P/Encke"@en ;
+    skos:altLabel "2P"@en , "Encke"@en , "Comet Encke"@en , "Encke's Comet"@en ;
+    # MESSENGER MDIS EDR TARGET_NAME spelling (with the 1818 W1 provisional designation).
+    skos:hiddenLabel "2P/ENCKE 1 (1818 W1)" ;
+    skos:definition "Short-period comet of the Encke type (orbital period about 3.3 years)."@en ;
+    pdssp:naifId 1000025 ;
+    pdssp:targetClass pdssp:TargetClass-Comet ;
+    skos:exactMatch wd:Q166940 , <urn:nasa:pds:context:target:comet.2p_encke> ;
+    skos:broadMatch uat:1452 .
+
+# ---- stars observed for calibration ---------------------------------------
+# Named stars imaged by MESSENGER MDIS (TARGET.CAT TARGET_TYPE STAR),
+# added on the user's decision of 2026-12-07. prefLabel: the IAU WGSN
+# name (IAU Catalog of Star Names) when the star has one, else the
+# Bayer designation as written by Wikidata and the PDS4 context product
+# (Eta Carinae, Epsilon Centauri). No NAIF ID, no UAT link (UAT only has
+# spectral classes of stars). Upper-case archive forms ("EPSILON
+# CENTAURI") resolve by case-insensitive normalisation; only real
+# misspellings are hidden labels. Star clusters (Pleiades, M7) are not
+# targets (user decision 2026-12-07): no PADC/ssys target class fits an
+# open cluster; the values pass through unresolved.
+
+pdssp:Target-Star a skos:Concept ; skos:inScheme pdssp:TargetScheme ; skos:topConceptOf pdssp:TargetScheme ;
+    skos:prefLabel "Star"@en ;
+    # MESSENGER MDIS EDR TARGET_NAME of unnamed calibration stars
+    # (TARGET.CAT gives it TARGET_TYPE CALIBRATION); user decision 2026-12-07.
+    skos:hiddenLabel "OB_STAR" ;
+    skos:definition "Generic star, fallback target when the source label does not name the star; a specific concept is preferred whenever the star can be identified."@en ;
+    pdssp:targetClass pdssp:TargetClass-Star ;
+    # No NAIF ID and no PDS context product: those exist for specific stars.
+    skos:exactMatch wd:Q523 .
+
+pdssp:Target-Sirius a skos:Concept ; skos:inScheme pdssp:TargetScheme ; skos:topConceptOf pdssp:TargetScheme ;
+    skos:prefLabel "Sirius"@en ;
+    skos:definition "Star alpha Canis Majoris (IAU name Sirius)."@en ;
+    pdssp:targetClass pdssp:TargetClass-Star ;
+    skos:exactMatch wd:Q3409 , <urn:nasa:pds:context:target:star.alf_cma> .
+
+pdssp:Target-Mirzam a skos:Concept ; skos:inScheme pdssp:TargetScheme ; skos:topConceptOf pdssp:TargetScheme ;
+    skos:prefLabel "Mirzam"@en ;
+    skos:definition "Star beta Canis Majoris (IAU name Mirzam)."@en ;
+    pdssp:targetClass pdssp:TargetClass-Star ;
+    skos:exactMatch wd:Q13415 , <urn:nasa:pds:context:target:star.bet_cma> .
+
+pdssp:Target-Arcturus a skos:Concept ; skos:inScheme pdssp:TargetScheme ; skos:topConceptOf pdssp:TargetScheme ;
+    skos:prefLabel "Arcturus"@en ;
+    skos:definition "Star alpha Bootis (IAU name Arcturus)."@en ;
+    pdssp:targetClass pdssp:TargetClass-Star ;
+    skos:exactMatch wd:Q12985 , <urn:nasa:pds:context:target:star.alf_boo> .
+
+pdssp:Target-EtaCarinae a skos:Concept ; skos:inScheme pdssp:TargetScheme ; skos:topConceptOf pdssp:TargetScheme ;
+    skos:prefLabel "Eta Carinae"@en ;
+    skos:definition "Star system eta Carinae, in the constellation Carina."@en ;
+    pdssp:targetClass pdssp:TargetClass-Star ;
+    skos:exactMatch wd:Q12185 , <urn:nasa:pds:context:target:star.eta_car> .
+
+pdssp:Target-Rigel a skos:Concept ; skos:inScheme pdssp:TargetScheme ; skos:topConceptOf pdssp:TargetScheme ;
+    skos:prefLabel "Rigel"@en ;
+    skos:definition "Star beta Orionis (IAU name Rigel)."@en ;
+    pdssp:targetClass pdssp:TargetClass-Star ;
+    skos:exactMatch wd:Q12126 , <urn:nasa:pds:context:target:star.bet_ori> .
+
+pdssp:Target-Fomalhaut a skos:Concept ; skos:inScheme pdssp:TargetScheme ; skos:topConceptOf pdssp:TargetScheme ;
+    skos:prefLabel "Fomalhaut"@en ;
+    # Misspelling of the MESSENGER MDIS EDR index (DATA_SET.CAT writes FOMALHAUT).
+    skos:hiddenLabel "FOMAHAULT" ;
+    skos:definition "Star alpha Piscis Austrini (IAU name Fomalhaut)."@en ;
+    pdssp:targetClass pdssp:TargetClass-Star ;
+    skos:exactMatch wd:Q13169 , <urn:nasa:pds:context:target:star.alf_psa> .
+
+pdssp:Target-EpsilonCentauri a skos:Concept ; skos:inScheme pdssp:TargetScheme ; skos:topConceptOf pdssp:TargetScheme ;
+    skos:prefLabel "Epsilon Centauri"@en ;
+    skos:definition "Star epsilon Centauri, in the constellation Centaurus."@en ;
+    pdssp:targetClass pdssp:TargetClass-Star ;
+    skos:exactMatch wd:Q14228 , <urn:nasa:pds:context:target:star.eps_cen> .
+
+pdssp:Target-Alioth a skos:Concept ; skos:inScheme pdssp:TargetScheme ; skos:topConceptOf pdssp:TargetScheme ;
+    skos:prefLabel "Alioth"@en ;
+    skos:definition "Star epsilon Ursae Majoris (IAU name Alioth)."@en ;
+    pdssp:targetClass pdssp:TargetClass-Star ;
+    # No PDS4 context product found (title search and star.eps_uma, 2026-12-07).
+    skos:exactMatch wd:Q13091 .
+
+pdssp:Target-Vega a skos:Concept ; skos:inScheme pdssp:TargetScheme ; skos:topConceptOf pdssp:TargetScheme ;
+    skos:prefLabel "Vega"@en ;
+    skos:definition "Star alpha Lyrae (IAU name Vega)."@en ;
+    pdssp:targetClass pdssp:TargetClass-Star ;
+    skos:exactMatch wd:Q3427 , <urn:nasa:pds:context:target:star.alf_lyr> .
