@@ -26,14 +26,18 @@
 pdssp:ProductTypeScheme a skos:ConceptScheme ;
     dct:title "PDSSP Product Type"@en ;
     skos:prefLabel "PDSSP Product Type"@en ;
-    dct:source <https://apps.usgs.gov/thesaurus/> ;
+    dct:source <https://apps.usgs.gov/thesaurus/> ,
+        <https://www.ivoa.net/documents/EPNTAP/20220822/REC-EPNTAP-2.0.html> ;
     skos:definition "What kind of resource this is (the concrete thing being downloaded), e.g. a digital elevation model, an image mosaic, a point cloud."@en ;
     skos:hasTopConcept
         pdssp:ProductType-Image ,
         pdssp:ProductType-DigitalElevationModel ,
         pdssp:ProductType-PointCloud ,
         pdssp:ProductType-Spectrum ,
-        pdssp:ProductType-TimeSeries .
+        pdssp:ProductType-TimeSeries ,
+        pdssp:ProductType-Map ,
+        pdssp:ProductType-SpatialVector ,
+        pdssp:ProductType-Model .
 
 pdssp:ProductType-Image a skos:Concept ;
     skos:inScheme pdssp:ProductTypeScheme ;
@@ -99,3 +103,43 @@ pdssp:ProductType-TimeSeries a skos:Concept ;
     # "Digital information describing observations taken at specified
     # time intervals".
     skos:closeMatch usgs:time%20series%20datasets .
+
+# MESSENGER derived products (2026-12-07, user decisions on the requests
+# from the MESSENGER XRS RDR, GRNS, RSS/MLA SDP and MASCS DDR DERIVED
+# conversions). "Map" and "Spatial vector" are the EPN-TAP 2.0
+# dataproduct_type terms "ma" and "sv" (REC-EPNTAP-2.0 section 2.1.2), one
+# to one; Image mosaic, Orthoimage and Digital elevation model are left
+# unchanged (not narrower of Map: user decision). "Model" has no EPN-TAP
+# term of its own: closest "ca" (catalogue of object parameters), see the
+# SSSOM comment.
+
+pdssp:ProductType-Map a skos:Concept ;
+    skos:inScheme pdssp:ProductTypeScheme ;
+    skos:prefLabel "Map"@en ;
+    skos:definition "A raster with two spatial axes covering a large area of a body (often the whole globe), projected on it, each cell giving a derived physical quantity, e.g. an elemental abundance, abundance ratio or count-rate map gridded from many point measurements and its uncertainty map (MESSENGER XRS and GRS maps). EPN-TAP dataproduct_type \"ma\". Image mosaics, orthoimages and digital elevation models keep their own concepts."@en ;
+    # closeMatch: USGS "maps and atlases" (product types), "Representation,
+    # usually on a flat surface, of a part or whole of the Earth or other
+    # parts of the universe".
+    skos:closeMatch usgs:maps%20and%20atlases .
+
+pdssp:ProductType-SpatialVector a skos:Concept ;
+    skos:inScheme pdssp:ProductTypeScheme ;
+    skos:prefLabel "Spatial vector"@en ;
+    skos:altLabel "footprint"@en ;
+    skos:definition "Vector geometry located on a body (points, lines or polygons), such as the footprint of an observation or another GIS feature, e.g. a CSV, GeoJSON or KML file of polygon vertices (MESSENGER XRS field-of-view footprints). EPN-TAP dataproduct_type \"sv\"."@en ;
+    # broadMatch: USGS "geospatial datasets" (product types > datasets),
+    # "Collections of related digital information that are geographically
+    # referenced" -- raster or vector.
+    skos:broadMatch usgs:geospatial%20datasets .
+
+pdssp:ProductType-Model a skos:Concept ;
+    skos:inScheme pdssp:ProductTypeScheme ;
+    skos:prefLabel "Model"@en ;
+    skos:definition "The parameters of a mathematical model fitted to observations, describing a property of a body or of its environment rather than the observations themselves, e.g. spherical harmonic coefficients of a gravity field or shape, or the fitted exosphere parameters (near-surface density, temperature, scale height) of the MESSENGER UVVS Atmospheric Model DDRs. Not present in the USGS Thesaurus's \"product types\" facet (its \"modeling\" concept is a method) -- a PDSSP addition."@en ;
+    skos:narrower pdssp:ProductType-SphericalHarmonicModel .
+
+pdssp:ProductType-SphericalHarmonicModel a skos:Concept ;
+    skos:inScheme pdssp:ProductTypeScheme ;
+    skos:prefLabel "Spherical harmonic model"@en ;
+    skos:definition "The coefficients, and their uncertainties, of a spherical harmonic expansion of a field over a body up to a given degree and order, e.g. the gravity field or the shape of Mercury derived from MESSENGER radio tracking, laser altimetry and radio occultations, delivered as PDS Spherical Harmonics ASCII or Binary Data Records (SHADR, SHBDR)."@en ;
+    skos:broader pdssp:ProductType-Model .

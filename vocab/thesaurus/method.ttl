@@ -55,7 +55,9 @@ pdssp:Method-RemoteSensing a skos:Concept ;
         pdssp:Method-XRaySpectroscopy ,
         pdssp:Method-UltravioletVisibleSpectroscopy ,
         pdssp:Method-VisibleNearInfraredSpectroscopy ,
-        pdssp:Method-RadioScience .
+        pdssp:Method-RadioScience ,
+        pdssp:Method-GammaRaySpectroscopy ,
+        pdssp:Method-NeutronSpectroscopy .
 
 pdssp:Method-PanchromaticImaging a skos:Concept ;
     skos:inScheme pdssp:MethodScheme ;
@@ -181,4 +183,28 @@ pdssp:Method-RadioScience a skos:Concept ;
     skos:inScheme pdssp:MethodScheme ;
     skos:prefLabel "Radio science"@en ;
     skos:definition "Using the radio link between a spacecraft and ground stations (Doppler and range tracking, open-loop recording of the signal) to measure a body's gravity field, shape or rotation, or to sound its atmosphere and ionosphere by radio occultation, e.g. the MESSENGER Radio Science Subsystem with the NASA Deep Space Network. A PDSSP addition (the USGS Thesaurus has only terrestrial gravimetry and radio telemetry)."@en ;
+    skos:broader pdssp:Method-RemoteSensing .
+
+# MESSENGER Gamma-Ray and Neutron Spectrometer (2026-12-07, request from the
+# MESSENGER GRNS DERIVED conversions). Definitions from the PDS3 catalogs
+# grs_inst.cat and ns_inst.cat (PDS Geosciences node). The USGS Thesaurus
+# "remote sensing" branch has "aeroradiometric surveying" (altLabel
+# "airborne gamma-ray spectrometry"), close to orbital gamma-ray
+# spectroscopy; for neutrons it only has the laboratory "neutron
+# activation analysis" (chemical analysis), not a match.
+
+pdssp:Method-GammaRaySpectroscopy a skos:Concept ;
+    skos:inScheme pdssp:MethodScheme ;
+    skos:prefLabel "Gamma-ray spectroscopy"@en ;
+    skos:definition "Measuring the energy spectrum of the gamma rays (about 0.1 to 10 MeV) escaping from the surface of a body, emitted by nuclei excited by galactic cosmic rays and by the decay of natural radioactive elements, to derive the elemental composition (e.g. Fe, Si, K, Th) of the top tens of centimetres, e.g. the MESSENGER Gamma-Ray Spectrometer (germanium detector). Not imaging: spectra accumulated over many orbits along the ground track. A PDSSP addition."@en ;
+    skos:broader pdssp:Method-RemoteSensing ;
+    # closeMatch: USGS "aeroradiometric surveying", "Mapping of gamma
+    # radiation from the earth's surface with airborne scintillation meters
+    # or gamma-ray spectrometers" (airborne, Earth).
+    skos:closeMatch usgs:aeroradiometric%20surveying .
+
+pdssp:Method-NeutronSpectroscopy a skos:Concept ;
+    skos:inScheme pdssp:MethodScheme ;
+    skos:prefLabel "Neutron spectroscopy"@en ;
+    skos:definition "Measuring the flux of the neutrons escaping from the surface of a body, produced by galactic cosmic rays, in several energy ranges (thermal, epithermal, fast), to derive the composition of the top metre or so, in particular its hydrogen content, e.g. the MESSENGER Neutron Spectrometer (three scintillators: thermal 0.025-1 eV, epithermal 1 eV-500 keV, fast 500 keV-7 MeV). Neutrons are particles, not electromagnetic radiation: no wavelength type applies. A PDSSP addition."@en ;
     skos:broader pdssp:Method-RemoteSensing .

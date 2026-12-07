@@ -18,8 +18,8 @@
 #   (PDS3 INSTRUMENT_NAME = PDS4 context alternate_title) in title case.
 # - pdssp:naifId: NAIF instrument ID (MRO frames kernel mro_v17.tf;
 #   MESSENGER instrument kernels msgr_mdis_v160.ti, msgr_mla_v010.ti,
-#   msgr_rs_v111.ti). Left out when the kernels only give IDs to parts of
-#   the instrument (MASCS, XRS).
+#   msgr_rs_v111.ti, msgr_grns_v110.ti). Left out when the kernels only
+#   give IDs to parts of the instrument (MASCS, XRS).
 # - sosa:isHostedBy: the PDSSP Platform concept carrying the instrument.
 # - skos:exactMatch: Wikidata and the PDS4 instrument context product.
 
@@ -32,7 +32,8 @@ pdssp:InstrumentScheme a skos:ConceptScheme ;
     skos:definition "The instrument (OMS observer, SOSA sensor) that made an observation."@en ;
     skos:hasTopConcept pdssp:Instrument-HiRISE , pdssp:Instrument-CTX ,
         pdssp:Instrument-MDIS-WAC , pdssp:Instrument-MDIS-NAC ,
-        pdssp:Instrument-MLA , pdssp:Instrument-MASCS , pdssp:Instrument-XRS , pdssp:Instrument-RSS .
+        pdssp:Instrument-MLA , pdssp:Instrument-MASCS , pdssp:Instrument-XRS , pdssp:Instrument-RSS ,
+        pdssp:Instrument-GRS , pdssp:Instrument-NS .
 
 pdssp:Instrument-HiRISE a skos:Concept ; skos:inScheme pdssp:InstrumentScheme ; skos:topConceptOf pdssp:InstrumentScheme ;
     skos:prefLabel "HiRISE"@en ;
@@ -127,3 +128,33 @@ pdssp:Instrument-RSS a skos:Concept ; skos:inScheme pdssp:InstrumentScheme ; sko
     sosa:isHostedBy pdssp:Platform-MESSENGER ;
     skos:exactMatch <urn:nasa:pds:context:instrument:rss.mess> ;
     skos:broadMatch uat:1548 .
+
+# MESSENGER Gamma-Ray and Neutron Spectrometer (GRNS, 2026-12-07, request
+# from the GRNS DERIVED conversions): two independent sensors, each with its
+# own PDS3 INSTRUMENT_ID (GRS, NS), PDS4 context product (grs.mess,
+# ns.mess) and NAIF ID (msgr_grns_v110.ti): one concept per sensor, like
+# the MDIS cameras (no PDS4 context product for the GRNS package as a
+# whole). No Wikidata item (wbsearchentities, 2026-12-07). prefLabel = PDS3
+# INSTRUMENT_NAME = PDS4 context alternate_title in title case; the
+# hyphenated "Gamma-Ray Spectrometer" of the catalog description is an
+# altLabel. The bare abbreviations "GRS" and "NS" are also used by other
+# missions (Mars Odyssey GRS, Lunar Prospector NS): they resolve to the
+# MESSENGER sensors only while no other such instrument is in this scheme.
+
+pdssp:Instrument-GRS a skos:Concept ; skos:inScheme pdssp:InstrumentScheme ; skos:topConceptOf pdssp:InstrumentScheme ;
+    skos:prefLabel "Gamma Ray Spectrometer"@en ;
+    skos:altLabel "GRS"@en , "Gamma-Ray Spectrometer"@en , "GAMMA RAY SPECTROMETER (GRS)"@en , "MSGR_GRNS_GRS"@en ;
+    skos:definition "Gamma-ray spectrometer of the MESSENGER Gamma-Ray and Neutron Spectrometer (GRNS): a high-resolution coaxial germanium detector (50 mm x 50 mm) cooled to 80-95 K by a mechanical cryocooler, inside a plastic scintillator anti-coincidence shield, detecting gamma rays of 0.1-10 MeV emitted by the surface of Mercury to measure its elemental composition."@en ;
+    pdssp:naifId -236200 ;
+    sosa:isHostedBy pdssp:Platform-MESSENGER ;
+    skos:exactMatch <urn:nasa:pds:context:instrument:grs.mess> ;
+    skos:broadMatch uat:1548 , uat:1554 .
+
+pdssp:Instrument-NS a skos:Concept ; skos:inScheme pdssp:InstrumentScheme ; skos:topConceptOf pdssp:InstrumentScheme ;
+    skos:prefLabel "Neutron Spectrometer"@en ;
+    skos:altLabel "NS"@en , "NEUTRON SPECTROMETER (NS)"@en , "MSGR_GRNS_NS"@en ;
+    skos:definition "Neutron spectrometer of the MESSENGER Gamma-Ray and Neutron Spectrometer (GRNS): three scintillators (two lithium-glass, one borated plastic) with separate photomultiplier tubes, measuring the flux of thermal, epithermal and fast neutrons escaping the surface of Mercury, in particular to map its hydrogen content."@en ;
+    pdssp:naifId -236210 ;
+    sosa:isHostedBy pdssp:Platform-MESSENGER ;
+    skos:exactMatch <urn:nasa:pds:context:instrument:ns.mess> ;
+    skos:broadMatch uat:1548 , uat:1554 .

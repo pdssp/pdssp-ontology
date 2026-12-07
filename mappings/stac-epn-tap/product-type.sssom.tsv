@@ -23,3 +23,7 @@ pdssp:ProductType-DigitalElevationModel	Digital elevation model	skos:closeMatch	
 pdssp:ProductType-PointCloud	Point cloud	skos:closeMatch	epnpt:vo	Volume	semapv:ManualMappingCuration		To validate with PADC: 3D points of a surface, closest to 'vo'.
 pdssp:ProductType-Spectrum	Spectrum	skos:exactMatch	epnpt:sp	Spectrum	semapv:ManualMappingCuration		
 pdssp:ProductType-TimeSeries	Time series	skos:exactMatch	epnpt:ts	Time Series	semapv:ManualMappingCuration		
+pdssp:ProductType-Map	Map	skos:exactMatch	epnpt:ma	Map	semapv:ManualMappingCuration		
+pdssp:ProductType-SpatialVector	Spatial vector	skos:exactMatch	epnpt:sv	Spatial Vector	semapv:ManualMappingCuration		EPN-TAP 2.0: 'sv' includes spatial footprints.
+pdssp:ProductType-Model	Model	skos:closeMatch	epnpt:ca	Catalogue	semapv:ManualMappingCuration		No EPN model type; EPN-TAP 2.0: 'ca' is a catalogue of object parameters, and models are delivered as parameter tables.
+pdssp:ProductType-SphericalHarmonicModel	Spherical harmonic model	skos:closeMatch	epnpt:ca	Catalogue	semapv:ManualMappingCuration		Table of spherical harmonic coefficients (SHADR/SHBDR), as for Model.
