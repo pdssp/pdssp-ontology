@@ -34,6 +34,20 @@
 # value "748 BP 53". Hidden labels: the filter letter of the file names
 # (A..M) and the label spellings actually seen ("700 BW 600", "750 BW 5").
 # Centres and widths from CATALOG/MDIS_WAC_INST.CAT ("Filters Bandpasses").
+#
+# MESSENGER MASCS (2026-12-07, request 2026-12-07-mess-mascs): one concept
+# per detector channel, the three UVVS photomultiplier tubes (FUV, MUV, VIS)
+# and the two VIRS arrays (VIS, NIR). Notation = detector + channel
+# ("UVVS FUV"), because the archive's bare "VIS" names both a UVVS and a
+# VIRS channel. Hidden labels: the bare channel name when it is unambiguous
+# in this scheme ("FUV", "MUV"; not "VIS", nor "NIR", already a HiRISE
+# spelling) and the STANDARD_DATA_PRODUCT_ID values of the EDR/CDR/DDR
+# products of the channel. These are spectrometer channels, not filters:
+# pdssp:centerWavelength / pdssp:fullWidthHalfMax are the middle and the
+# width of the wavelength range given in the MASCS CATALOG/INST.CAT (UVVS
+# FUV 115-180 nm, MUV 160-320 nm, VIS 250-600 nm; VIRS VIS 300-1050 nm,
+# NIR 850-1450 nm), so that [centre - width/2, centre + width/2] is that
+# range.
 
 # Not bands, so no concept: "DTM" and "ORTHOIMAGE" (HiRISE DTM collection
 # summary: these are products, see Product Type) and "COLOR" (HiRISE RDR:
@@ -54,13 +68,16 @@ pdssp:fullWidthHalfMax a rdf:Property ;
 pdssp:BandScheme a skos:ConceptScheme ;
     dct:title "PDSSP Spectral Band"@en ;
     skos:prefLabel "PDSSP Spectral Band"@en ;
-    dct:source <http://www.ivoa.net/rdf/messenger/2020-08-26> , <https://doi.org/10.1555/mars.2013.0001> , <https://odestac.staging.stacplanet.pdssp.eu/collections> , <https://pds-imaging.jpl.nasa.gov/data/messenger/MSGRMDS_1001/CATALOG/MDIS_WAC_INST.CAT> , <https://pds-imaging.jpl.nasa.gov/data/messenger/MSGRMDS_1001/DOCUMENT/MDISEDRSIS.TXT> ;
+    dct:source <http://www.ivoa.net/rdf/messenger/2020-08-26> , <https://doi.org/10.1555/mars.2013.0001> , <https://odestac.staging.stacplanet.pdssp.eu/collections> , <https://pds-imaging.jpl.nasa.gov/data/messenger/MSGRMDS_1001/CATALOG/MDIS_WAC_INST.CAT> , <https://pds-imaging.jpl.nasa.gov/data/messenger/MSGRMDS_1001/DOCUMENT/MDISEDRSIS.TXT> ,
+        <https://pds-geosciences.wustl.edu/messenger/mess-e_v_h-mascs-2-virs-edr-v1/messmas_1001/catalog/inst.cat> ;
     skos:definition "Spectral channels of the instruments. The notation is the value written in STAC bands[].name; the concept identifies the channel of one instrument."@en ;
     skos:hasTopConcept pdssp:Band-HiRISE-BG , pdssp:Band-HiRISE-RED , pdssp:Band-HiRISE-NIR , pdssp:Band-CTX-BroadBand ,
         pdssp:Band-MDIS-WAC-1 , pdssp:Band-MDIS-WAC-2 , pdssp:Band-MDIS-WAC-3 , pdssp:Band-MDIS-WAC-4 ,
         pdssp:Band-MDIS-WAC-5 , pdssp:Band-MDIS-WAC-6 , pdssp:Band-MDIS-WAC-7 , pdssp:Band-MDIS-WAC-8 ,
         pdssp:Band-MDIS-WAC-9 , pdssp:Band-MDIS-WAC-10 , pdssp:Band-MDIS-WAC-11 , pdssp:Band-MDIS-WAC-12 ,
-        pdssp:Band-MDIS-NAC .
+        pdssp:Band-MDIS-NAC ,
+        pdssp:Band-MASCS-UVVS-FUV , pdssp:Band-MASCS-UVVS-MUV , pdssp:Band-MASCS-UVVS-VIS ,
+        pdssp:Band-MASCS-VIRS-VIS , pdssp:Band-MASCS-VIRS-NIR .
 
 pdssp:Band-HiRISE-BG a skos:Concept ; skos:inScheme pdssp:BandScheme ; skos:topConceptOf pdssp:BandScheme ;
     skos:prefLabel "HiRISE BLUE-GREEN"@en ; skos:notation "BLUE-GREEN" ;
@@ -207,3 +224,43 @@ pdssp:Band-MDIS-NAC a skos:Concept ; skos:inScheme pdssp:BandScheme ; skos:topCo
     pdssp:centerWavelength 0.7477 ; pdssp:fullWidthHalfMax 0.0526 ;
     sosa:isSubSystemOf pdssp:Instrument-MDIS-NAC ;
     pdssp:wavelengthType pdssp:WavelengthType-Optical .
+
+pdssp:Band-MASCS-UVVS-FUV a skos:Concept ; skos:inScheme pdssp:BandScheme ; skos:topConceptOf pdssp:BandScheme ;
+    skos:prefLabel "MASCS UVVS FUV"@en ; skos:notation "UVVS FUV" ;
+    skos:hiddenLabel "FUV" , "UVVSFUV" , "UVVSCFUVSCI" , "UVVSDFUVSCI" ;
+    skos:definition "MASCS UltraViolet and Visible Spectrometer far-ultraviolet photomultiplier tube, 115-180 nm (INST.CAT; 115-190 nm in the UVVS data set catalogs)."@en ;
+    pdssp:centerWavelength 0.1475 ; pdssp:fullWidthHalfMax 0.065 ;
+    sosa:isSubSystemOf pdssp:Instrument-MASCS ;
+    pdssp:wavelengthType pdssp:WavelengthType-UV .
+
+pdssp:Band-MASCS-UVVS-MUV a skos:Concept ; skos:inScheme pdssp:BandScheme ; skos:topConceptOf pdssp:BandScheme ;
+    skos:prefLabel "MASCS UVVS MUV"@en ; skos:notation "UVVS MUV" ;
+    skos:hiddenLabel "MUV" , "UVVSMUV" , "UVVSCMUVSCI" , "UVVSDMUVSCI" ;
+    skos:definition "MASCS UltraViolet and Visible Spectrometer middle-ultraviolet photomultiplier tube, 160-320 nm."@en ;
+    pdssp:centerWavelength 0.24 ; pdssp:fullWidthHalfMax 0.16 ;
+    sosa:isSubSystemOf pdssp:Instrument-MASCS ;
+    pdssp:wavelengthType pdssp:WavelengthType-UV , pdssp:WavelengthType-Optical .
+
+pdssp:Band-MASCS-UVVS-VIS a skos:Concept ; skos:inScheme pdssp:BandScheme ; skos:topConceptOf pdssp:BandScheme ;
+    skos:prefLabel "MASCS UVVS VIS"@en ; skos:notation "UVVS VIS" ;
+    skos:hiddenLabel "UVVSVIS" , "UVVSCVISSCI" ;
+    skos:definition "MASCS UltraViolet and Visible Spectrometer visible photomultiplier tube, 250-600 nm."@en ;
+    pdssp:centerWavelength 0.425 ; pdssp:fullWidthHalfMax 0.35 ;
+    sosa:isSubSystemOf pdssp:Instrument-MASCS ;
+    pdssp:wavelengthType pdssp:WavelengthType-Optical , pdssp:WavelengthType-UV .
+
+pdssp:Band-MASCS-VIRS-VIS a skos:Concept ; skos:inScheme pdssp:BandScheme ; skos:topConceptOf pdssp:BandScheme ;
+    skos:prefLabel "MASCS VIRS VIS"@en ; skos:notation "VIRS VIS" ;
+    skos:hiddenLabel "VIRSVIS" , "VIRSCVIS" , "VIRSDVIS" ;
+    skos:definition "MASCS Visible and InfraRed Spectrograph visible detector, a 512-element silicon photodiode array, 300-1050 nm."@en ;
+    pdssp:centerWavelength 0.675 ; pdssp:fullWidthHalfMax 0.75 ;
+    sosa:isSubSystemOf pdssp:Instrument-MASCS ;
+    pdssp:wavelengthType pdssp:WavelengthType-Optical , pdssp:WavelengthType-Infrared .
+
+pdssp:Band-MASCS-VIRS-NIR a skos:Concept ; skos:inScheme pdssp:BandScheme ; skos:topConceptOf pdssp:BandScheme ;
+    skos:prefLabel "MASCS VIRS NIR"@en ; skos:notation "VIRS NIR" ;
+    skos:hiddenLabel "VIRSNIR" , "VIRSCNIR" , "VIRSDNIR" ;
+    skos:definition "MASCS Visible and InfraRed Spectrograph near-infrared detector, a 256-element indium-gallium-arsenide photodiode array, 850-1450 nm."@en ;
+    pdssp:centerWavelength 1.15 ; pdssp:fullWidthHalfMax 0.6 ;
+    sosa:isSubSystemOf pdssp:Instrument-MASCS ;
+    pdssp:wavelengthType pdssp:WavelengthType-Infrared , pdssp:WavelengthType-Optical .

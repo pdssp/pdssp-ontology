@@ -31,7 +31,9 @@ pdssp:ProductTypeScheme a skos:ConceptScheme ;
     skos:hasTopConcept
         pdssp:ProductType-Image ,
         pdssp:ProductType-DigitalElevationModel ,
-        pdssp:ProductType-PointCloud .
+        pdssp:ProductType-PointCloud ,
+        pdssp:ProductType-Spectrum ,
+        pdssp:ProductType-TimeSeries .
 
 pdssp:ProductType-Image a skos:Concept ;
     skos:inScheme pdssp:ProductTypeScheme ;
@@ -77,3 +79,23 @@ pdssp:ProductType-PointCloud a skos:Concept ;
     skos:inScheme pdssp:ProductTypeScheme ;
     skos:prefLabel "Point cloud"@en ;
     skos:definition "An unstructured set of 3D points (e.g. a LiDAR return set or a dense stereo-matching point cloud), before being gridded into a digital elevation model. Not present in the USGS Thesaurus's \"product types\" facet at all -- a PDSSP addition."@en .
+
+# MESSENGER non-imaging products (2026-12-07, requests from the MESSENGER
+# XRS, MASCS, MLA and RSS DERIVED conversions): the EPN-TAP 2.0
+# dataproduct_type terms "sp" (spectrum) and "ts" (time series), one to
+# one (see mappings/stac-epn-tap/product-type.sssom.tsv). Labels are the
+# PADC labels in sentence case, like "Point cloud".
+
+pdssp:ProductType-Spectrum a skos:Concept ;
+    skos:inScheme pdssp:ProductTypeScheme ;
+    skos:prefLabel "Spectrum"@en ;
+    skos:definition "One or more spectra: measured intensity as a function of wavelength, frequency or energy, with no spatial axis (e.g. a point spectrometer integration, an X-ray energy histogram). EPN-TAP dataproduct_type \"sp\". Not present in the USGS Thesaurus's \"product types\" facet -- a PDSSP addition."@en .
+
+pdssp:ProductType-TimeSeries a skos:Concept ;
+    skos:inScheme pdssp:ProductTypeScheme ;
+    skos:prefLabel "Time series"@en ;
+    skos:definition "Measurements ordered along time, with no spatial axis (e.g. instrument housekeeping or raw ranging packets, spacecraft radio tracking data). EPN-TAP dataproduct_type \"ts\"."@en ;
+    # closeMatch: USGS "time series datasets" (product types > datasets),
+    # "Digital information describing observations taken at specified
+    # time intervals".
+    skos:closeMatch usgs:time%20series%20datasets .

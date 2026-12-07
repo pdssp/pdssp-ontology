@@ -51,7 +51,11 @@ pdssp:Method-RemoteSensing a skos:Concept ;
         pdssp:Method-Lidar ,
         pdssp:Method-AerialPhotography ,
         pdssp:Method-Photogrammetry ,
-        pdssp:Method-StereoscopicImaging .
+        pdssp:Method-StereoscopicImaging ,
+        pdssp:Method-XRaySpectroscopy ,
+        pdssp:Method-UltravioletVisibleSpectroscopy ,
+        pdssp:Method-VisibleNearInfraredSpectroscopy ,
+        pdssp:Method-RadioScience .
 
 pdssp:Method-PanchromaticImaging a skos:Concept ;
     skos:inScheme pdssp:MethodScheme ;
@@ -145,4 +149,36 @@ pdssp:Method-StereoscopicImaging a skos:Concept ;
     skos:inScheme pdssp:MethodScheme ;
     skos:prefLabel "Stereoscopic imaging"@en ;
     skos:definition "Acquiring or combining two observations of the same site from different look angles for stereo (3D) viewing or measurement -- e.g. a red-cyan anaglyph. Distinct from pdssp:Method-Photogrammetry: photogrammetry MEASURES 3D geometry (elevation) from a stereo pair, while this concept covers producing a stereo pair/composite for viewing, with no elevation model necessarily derived. Not present in the USGS Thesaurus at all (no \"stereo\"/\"stereoscopic\" label anywhere in its RDF) -- a PDSSP addition."@en ;
+    skos:broader pdssp:Method-RemoteSensing .
+
+# MESSENGER non-imaging instruments (2026-12-07, requests from the MESSENGER
+# XRS, MASCS and RSS DERIVED conversions). Point (non-imaging) spectroscopy
+# and radio science: no label for them in the USGS Thesaurus "remote
+# sensing" branch (checked in the RDF: its only "spectroscopy" concepts are
+# laboratory chemical-analysis methods), so these are PDSSP additions.
+# Spectroscopy is split by spectral domain, like the imaging methods above;
+# imaging spectroscopy stays pdssp:Method-HyperspectralImaging.
+
+pdssp:Method-XRaySpectroscopy a skos:Concept ;
+    skos:inScheme pdssp:MethodScheme ;
+    skos:prefLabel "X-ray spectroscopy"@en ;
+    skos:definition "Measuring the energy spectrum of X-rays (about 1 to 10 keV) coming from a body, typically the X-ray fluorescence of its surface induced by solar X-rays, to derive the elemental composition of the surface, e.g. the MESSENGER X-Ray Spectrometer (gas proportional counters and a Si-PIN solar monitor). Not imaging: one spectrum per field-of-view footprint. A PDSSP addition."@en ;
+    skos:broader pdssp:Method-RemoteSensing .
+
+pdssp:Method-UltravioletVisibleSpectroscopy a skos:Concept ;
+    skos:inScheme pdssp:MethodScheme ;
+    skos:prefLabel "Ultraviolet-visible spectroscopy"@en ;
+    skos:definition "Point (non-imaging) spectroscopy in the far ultraviolet to visible range (about 0.1 to 0.6 µm) of the emission of an atmosphere or exosphere or of the reflectance of a surface, e.g. the MESSENGER MASCS UltraViolet and Visible Spectrometer (UVVS, scanning grating monochromator with three photomultiplier tubes, 115-600 nm). A PDSSP addition."@en ;
+    skos:broader pdssp:Method-RemoteSensing .
+
+pdssp:Method-VisibleNearInfraredSpectroscopy a skos:Concept ;
+    skos:inScheme pdssp:MethodScheme ;
+    skos:prefLabel "Visible and near-infrared spectroscopy"@en ;
+    skos:definition "Point (non-imaging) spectroscopy of the reflectance of a surface in the visible and near infrared (about 0.3 to 1.5 µm), one spectrum per footprint, e.g. the MESSENGER MASCS Visible and InfraRed Spectrograph (VIRS, 300-1450 nm). Distinct from pdssp:Method-HyperspectralImaging, which gives a spectrum for every pixel of an image. A PDSSP addition."@en ;
+    skos:broader pdssp:Method-RemoteSensing .
+
+pdssp:Method-RadioScience a skos:Concept ;
+    skos:inScheme pdssp:MethodScheme ;
+    skos:prefLabel "Radio science"@en ;
+    skos:definition "Using the radio link between a spacecraft and ground stations (Doppler and range tracking, open-loop recording of the signal) to measure a body's gravity field, shape or rotation, or to sound its atmosphere and ionosphere by radio occultation, e.g. the MESSENGER Radio Science Subsystem with the NASA Deep Space Network. A PDSSP addition (the USGS Thesaurus has only terrestrial gravimetry and radio telemetry)."@en ;
     skos:broader pdssp:Method-RemoteSensing .

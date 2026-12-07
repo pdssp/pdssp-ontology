@@ -62,15 +62,15 @@ def test_concept_scheme_counts(thesaurus: Graph):
         str(scheme): sum(1 for _ in thesaurus.subjects(SKOS.inScheme, scheme)) for scheme in schemes
     }
     assert counts == {
-        "https://pdssp.github.io/pdssp-ontology/vocab#ProductTypeScheme": 6,
-        "https://pdssp.github.io/pdssp-ontology/vocab#MethodScheme": 13,
+        "https://pdssp.github.io/pdssp-ontology/vocab#ProductTypeScheme": 8,
+        "https://pdssp.github.io/pdssp-ontology/vocab#MethodScheme": 17,
         "https://pdssp.github.io/pdssp-ontology/vocab#ProcessingLevelScheme": 4,
-        "https://pdssp.github.io/pdssp-ontology/vocab#TargetScheme": 27,
+        "https://pdssp.github.io/pdssp-ontology/vocab#TargetScheme": 29,
         "https://pdssp.github.io/pdssp-ontology/vocab#TargetClassScheme": 15,
         "https://pdssp.github.io/pdssp-ontology/vocab#PlatformScheme": 2,
-        "https://pdssp.github.io/pdssp-ontology/vocab#InstrumentScheme": 4,
+        "https://pdssp.github.io/pdssp-ontology/vocab#InstrumentScheme": 8,
         "https://pdssp.github.io/pdssp-ontology/vocab#MissionScheme": 2,
-        "https://pdssp.github.io/pdssp-ontology/vocab#BandScheme": 17,
+        "https://pdssp.github.io/pdssp-ontology/vocab#BandScheme": 22,
         "https://pdssp.github.io/pdssp-ontology/vocab#CrsScheme": 5,
         "https://pdssp.github.io/pdssp-ontology/vocab#WavelengthTypeScheme": 9,
     }
